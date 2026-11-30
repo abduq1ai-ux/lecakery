@@ -5,6 +5,8 @@
    - تعديل سعر: غيّر الرقم بعد price
    - السعرات: اكتب الرقم بعد cal (مثال cal: 420). إذا كانت null ما تظهر.
    - إضافة صنف: انسخ صنف كامل { ... } والصقه تحته وعدّل بياناته
+   - مسببات الحساسية: allergens: ['almond','walnut','egg','milk','gluten'] (لوز، جوز، بيض، حليب، قمح)
+   - صنف بدون صورة: احذف img وينعرض بدون صورة
    - إخفاء صنف مؤقتاً: أضف  hidden: true
    - الأكثر طلباً: أضف  best: true  و bestImg (صورة الرخام)
    - تغيير الموسم (مثلاً للشتاء): عدّل قسم season فقط
@@ -50,39 +52,47 @@ window.MENU = {
   /* ---------- الأصناف ---------- */
   items: [
     /* الموسم */
-    { id: 'pumpkin-spice-cake', cat: 'season', en: 'Pumpkin Spice Cake', ar: 'بمبكن سبايس كيك', price: 33, cal: null, img: 'img/p-pumpkin.webp',
+    { id: 'pumpkin-spice-cake', cat: 'season', en: 'Pumpkin Spice Cake', ar: 'بمبكن سبايس كيك', price: 33, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-pumpkin.webp',
       descAr: 'طبقات من كيكة اليقطين الطرية وكريمة الجبن الغنية بالتوابل الدافئة: القرفة والزنجبيل وجوزة الطيب.',
       descEn: 'Soft pumpkin sponge layered with rich cream cheese, warmed with cinnamon, ginger and nutmeg.' },
-    { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: null, img: 'img/p-apple-strudel.webp',
+    { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-apple-strudel.webp',
       descAr: 'طبقات مقرمشة وهشّة من العجين تحتضن حشوة طرية من التفاح الطازج والتوابل، تُقدَّم مع كريمة الفانيلا الناعمة.',
       descEn: 'Crisp, flaky pastry around tender spiced fresh apple, served with smooth vanilla cream.' },
-    { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 24, cal: null, img: 'img/cinnamon-roll.webp', photo: true,
+    { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 22, cal: 310, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/cinnamon-roll.webp', photo: true,
       descAr: 'لفائف القرفة الطرية بالجزر وشراب القيقب، تعلوها كريمة ناعمة وكرمبل مقرمش مع البيكان والتوت البري.',
       descEn: 'Soft carrot cinnamon roll with maple, topped with silky cream, crumble, pecans and cranberries.' },
 
+    /* المخبوزات */
+    { id: 'classic-cinnabon', cat: 'bakery', en: 'Classic Cinnabon', ar: 'سينابون كلاسيك', price: 16, cal: 310, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'],
+      descAr: 'لفائف القرفة والزبدة الطرية، مغطاة بالكريمة وكراميل لي كيكري والبيكان.',
+      descEn: 'Soft cinnamon and butter rolls topped with cream, Le Cakéry caramel and pecans.' },
+    { id: 'blueberry-lemon-cinnabon', cat: 'bakery', en: 'Blueberry & Lemon Cinnabon', ar: 'سينابون التوت والليمون', price: 18, cal: 366, allergens: ['egg', 'milk', 'gluten'],
+      descAr: 'لفائف القرفة بحشوة التوت الأزرق، مع الكريمة وكورد الليمون.',
+      descEn: 'Cinnamon rolls filled with blueberry, finished with cream and lemon curd.' },
+
     /* الكيك والحلويات */
-    { id: 'chocolate-caramel-fudge', cat: 'cakes', best: true, bestImg: 'img/bs-fudge.webp', en: 'Chocolate Caramel Fudge', ar: 'فدج الشوكولاتة بالكراميل', price: 26, cal: null, img: 'img/p-fudge.webp',
+    { id: 'chocolate-caramel-fudge', cat: 'cakes', best: true, bestImg: 'img/bs-fudge.webp', en: 'Chocolate Caramel Fudge', ar: 'فدج الشوكولاتة بالكراميل', price: 21, cal: 375, allergens: ['egg', 'milk', 'gluten'], img: 'img/p-fudge.webp',
       descAr: 'كيكة شوكولاتة غنية مشرّبة بجاناش الشوكولاتة الداكنة مع طبقة وفيرة من الكراميل المحضّر على طريقة لي كيكري.',
       descEn: 'Rich chocolate cake soaked in dark ganache under a generous layer of our house caramel.' },
-    { id: 'mille-feuille', cat: 'cakes', best: true, bestImg: 'img/bs-mille-feuille.webp', en: 'Le Cakéry Mille-Feuille', ar: 'لي كيكري ميلفيه', price: 26, cal: null, img: 'img/p-mille-feuille.webp',
+    { id: 'mille-feuille', cat: 'cakes', best: true, bestImg: 'img/bs-mille-feuille.webp', en: 'Le Cakéry Mille-Feuille', ar: 'لي كيكري ميلفيه', price: 28, cal: 300, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-mille-feuille.webp',
       descAr: 'طبقات الميلفيه المقرمشة مع كريم الباتيسير وكرنشي البيكان والشوكولاتة البلجيكية.',
       descEn: 'Crisp mille-feuille layers with crème pâtissière, pecan crunch and Belgian chocolate.' },
-    { id: 'sticky-date', cat: 'cakes', best: true, bestImg: 'img/bs-sticky-date.webp', en: 'Sticky Date Pudding', ar: 'بودينغ التمر', price: 26, cal: null, img: 'img/p-sticky-date.webp',
+    { id: 'sticky-date', cat: 'cakes', best: true, bestImg: 'img/bs-sticky-date.webp', en: 'Sticky Date Pudding', ar: 'بودينغ التمر', price: 21, cal: 380, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-sticky-date.webp',
       descAr: 'كيكة تمر غنية بالتوابل الدافئة مشرّبة بالتوفي، تُقدَّم مع كرمبل اللوز وآيسكريم الفانيلا.',
       descEn: 'Spiced date cake soaked in toffee, with almond crumble and vanilla ice cream.' },
     { id: 'honey-pistachio', cat: 'cakes', en: 'Honey Cake with Pistachio & Raspberry', ar: 'كيكة العسل الروسية بالفستق والرازبيري', price: 26, cal: null, img: 'img/p-honey-pistachio.webp',
       descAr: 'طبقات رقيقة من كيكة العسل الروسية الطرية بالفستق، تتخللها كريمة الفستق الغنية وكومبوت الرازبيري المنعش.',
       descEn: 'Thin layers of Russian honey cake with pistachio cream and bright raspberry compote.' },
-    { id: 'tropical-mango', cat: 'cakes', en: 'Tropical Mango Cake', ar: 'كيكة المانجو الاستوائية', price: 26, cal: null, img: 'img/p-mango.webp',
+    { id: 'tropical-mango', cat: 'cakes', en: 'Tropical Mango Cake', ar: 'كيكة المانجو الاستوائية', price: 25, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-mango.webp',
       descAr: 'مزيج استوائي فريد: كيكة الفانيلا تعلوها طبقات من موس المانجو وكريمة جوز الهند الناعمة والباشن فروت المنعش.',
       descEn: 'Vanilla sponge under mango mousse, silky coconut cream and fresh passion fruit.' },
-    { id: 'no-1957', cat: 'cakes', en: 'No. 1957', ar: 'كيكة 1957', price: 26, cal: null, img: 'img/p-no-1957.webp',
+    { id: 'no-1957', cat: 'cakes', en: 'No. 1957', ar: 'كيكة 1957', price: 26, cal: 380, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-no-1957.webp',
       descAr: 'طبقات من كيكة الشوكولاتة الهشة مع كراميل غني ممزوج بالبيكان المحمّص وجوز الهند الرطب.',
       descEn: 'Light chocolate layers with rich caramel, toasted pecans and moist coconut.' },
-    { id: 'triple-cherry', cat: 'cakes', en: 'Triple Cherry', ar: 'تريبل تشيري', price: 26, cal: null, img: 'img/p-triple-cherry.webp',
+    { id: 'triple-cherry', cat: 'cakes', en: 'Triple Cherry', ar: 'تريبل تشيري', price: 27, cal: 320, allergens: ['egg', 'milk', 'gluten'], img: 'img/p-triple-cherry.webp',
       descAr: 'ثلاثية لا تُقاوم من التشيز كيك الكريمي والكرز الأسود الحلو وجاناش الشوكولاتة الداكنة، على قاعدة من بسكويت الشوكولاتة المقرمش.',
       descEn: 'Creamy cheesecake, sweet black cherries and dark ganache on a crisp chocolate biscuit base.' },
-    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Tea Cake & Orange', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 26, cal: null, img: 'img/earl-grey-orange.webp',
+    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Tea Cake & Orange', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 19, cal: 220, allergens: ['egg', 'milk', 'gluten'], img: 'img/earl-grey-orange.webp',
       descAr: 'لوف كيك زاخر بنكهات الشاي والحمضيات والبرغموت، يُقدَّم مع كريمة التشيز كيك وكورد البرتقال المنعش.',
       descEn: 'Loaf cake rich with tea, citrus and bergamot, with cheesecake cream and fresh orange curd.' },
 

@@ -352,6 +352,11 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .page-end a svg{width:14px;height:14px}
 .kcal-note{margin:0;font-size:10.5px;color:var(--ink-3);display:grid;gap:2px}
 .kcal-note .ar{font-size:11.5px}
+.allg{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px;font-size:10px;letter-spacing:.08em;color:inherit;opacity:.75}
+.allg .k{text-transform:uppercase;letter-spacing:.16em;margin-inline-end:2px}
+.allg i{font-style:normal;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid currentColor;border-radius:99px;opacity:.85}
+.allg i .ar{font-size:11px;letter-spacing:0}
+.ptag{flex-wrap:wrap}
 
 /* ---------- Arabic font picker (only with ?fonts in the address) ---------- */
 .fontpick{position:fixed;z-index:50;right:max(14px,calc(env(safe-area-inset-right,0px) + 14px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
@@ -444,7 +449,9 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   const cur = `<small>${esc(M.brand.currency.en)}</small>`;
   const price = p => `<span class="price">${p}${cur}</span>`;
   const kcal = c => (c === null || c === undefined || c === '') ? '' : `<span class="kcal">${c} kcal <span class="ar">سعرة</span></span>`;
-  const ptag = i => `<div class="ptag">${price(i.price)}${kcal(i.cal)}</div>`;
+  const AL = { almond: ['Almond', 'لوز'], walnut: ['Walnut', 'جوز'], egg: ['Egg', 'بيض'], milk: ['Milk', 'حليب'], gluten: ['Gluten', 'قمح'] };
+  const allg = i => (i.allergens && i.allergens.length) ? `<div class="allg"><span class="k">Contains · <span class="ar">يحتوي على</span></span>${i.allergens.filter(a => AL[a]).map(a => `<i>${AL[a][0]} <span class="ar">${AL[a][1]}</span></i>`).join('')}</div>` : '';
+  const ptag = i => `<div class="ptag">${price(i.price)}${kcal(i.cal)}${allg(i)}</div>`;
   const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   const allCal = [...live.map(i => i.cal), ...M.drinks.flatMap(g => (g.rows || []).map(r => r.cal))];
   const hasCal = allCal.some(c => c !== null && c !== undefined && c !== 0);
@@ -487,7 +494,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   };
   const isSeason = i => i.season || i.cat === 'season';
   const badge = i => i.best ? '<span class="badge">Best seller · <span class="ar">الأكثر طلباً</span></span>' : isSeason(i) ? `<span class="badge season">${esc(S.nameEn)} · <span class="ar">${esc(S.nameAr)}</span></span>` : '';
-  const tile = (i, extra = '') => `<div class="tile${i.photo ? ' photo' : ''}">${extra}<img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>`;
+  const tile = (i, extra = '') => i.img ? `<div class="tile${i.photo ? ' photo' : ''}">${extra}<img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>` : '';
   const plus = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v8M1 5h8"/></svg>';
   const itemRow = (i, k) => `<button type="button" class="item rise" style="--i:${k}" data-item="${i.id}" aria-label="${esc(i.en)}, ${i.price} ${esc(M.brand.currency.en)}">
       ${tile(i)}
@@ -542,7 +549,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 
   /* ---------- bakery ---------- */
   $('#v-bakery').innerHTML = head('Bakery', 'المخبوزات') + `<div class="wrap">${byCat('bakery').map(i => `<article class="spot">
-      <div class="stage${i.photo ? ' photo' : ''}"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>
+      ${i.img ? `<div class="stage${i.photo ? ' photo' : ''}"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>` : ''}
       <div class="meta">${tagList(i) ? `<div style="display:flex;gap:6px">${tagList(i)}</div>` : ''}<span class="nm">${esc(i.en)}</span><span class="ar-d">${esc(i.ar)}</span>
       <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('')}</div>` + nextLink('bakery');
 
