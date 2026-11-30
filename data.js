@@ -1,0 +1,135 @@
+/* ============================================================
+   LE CAKÉRY · Menu data
+   ------------------------------------------------------------
+   كل محتوى المنيو هنا: الأصناف، الأسعار، السعرات، الأوصاف، والموسم.
+   - تعديل سعر: غيّر الرقم بعد price
+   - السعرات: اكتب الرقم بعد cal (مثال cal: 420). إذا كانت null ما تظهر.
+   - إضافة صنف: انسخ صنف كامل { ... } والصقه تحته وعدّل بياناته
+   - إخفاء صنف مؤقتاً: أضف  hidden: true
+   - الأكثر طلباً: أضف  best: true  و bestImg (صورة الرخام)
+   - تغيير الموسم (مثلاً للشتاء): عدّل قسم season فقط
+   ============================================================ */
+
+window.MENU = {
+  brand: {
+    introEn: 'From the delights of our bakery to a space that feels as warm as home, whether in the company of family and friends or in the quiet solitude of your own thoughts over a cup of our speciality. LE CAKÉRY was designed to embody a spirit of its own and offer you a different notion of pleasure.',
+    introAr: 'من مخبزنا اللذيذ، ومن مساحة تشبه البيت في دفئه، في حضرة الأصدقاء والعائلة، أو في عزلتك مع أفكارك برفقة قهوتنا المختصة. صُمّم LE CAKÉRY لينفرد بروحه ويمنحكم مفهوماً آخر للمتعة.',
+    motto: ['Warm', 'Flavour', 'Sense'],
+    currency: { en: 'SAR', ar: 'ر.س' }
+  },
+
+  /* ---------- الموسم الحالي (يظهر في الواجهة الرئيسية) ---------- */
+  season: {
+    id: 'autumn',
+    nameEn: 'Autumn',
+    nameAr: 'الخريف',
+    heroLines: ['Discover', 'the magic', 'of autumn'],
+    ctaAr: 'اكتشف سحر الخريف',
+    ctaEn: 'Explore the season',
+    heroImage: 'img/autumn-tall.webp',
+    accent: '#C98A3F',
+    accentDeep: '#7A3B1C',
+    noteEn: 'Limited for the season',
+    noteAr: 'متوفّر لفترة الموسم فقط',
+    items: ['pumpkin-spice-cake', 'apple-strudel', 'cinnamon-roll']
+  },
+
+  /* ---------- الأكثر طلباً (صفحة كاملة) ---------- */
+  bestIntroEn: 'The three our guests return for. Made in our kitchen every morning.',
+  bestIntroAr: 'الأصناف التي يعود إليها ضيوفنا في كل زيارة، تُحضَّر في مطبخنا كل صباح.',
+
+  /* ---------- الأقسام ---------- */
+  categories: [
+    { id: 'cakes', en: 'Cakes & Desserts', ar: 'الكيك والحلويات' },
+    { id: 'bakery', en: 'Bakery', ar: 'المخبوزات' },
+    { id: 'drinks', en: 'Coffee & Drinks', ar: 'القهوة والمشروبات' },
+    { id: 'matcha', en: 'Matcha', ar: 'الماتشا' },
+    { id: 'celebrations', en: 'Little Celebrations', ar: 'احتفالات صغيرة' }
+  ],
+
+  /* ---------- الأصناف ---------- */
+  items: [
+    /* الموسم */
+    { id: 'pumpkin-spice-cake', cat: 'season', en: 'Pumpkin Spice Cake', ar: 'بمبكن سبايس كيك', price: 33, cal: null, img: 'img/p-pumpkin.webp',
+      descAr: 'طبقات من كيكة اليقطين الطرية وكريمة الجبن الغنية بالتوابل الدافئة: القرفة والزنجبيل وجوزة الطيب.',
+      descEn: 'Soft pumpkin sponge layered with rich cream cheese, warmed with cinnamon, ginger and nutmeg.' },
+    { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: null, img: 'img/p-apple-strudel.webp',
+      descAr: 'طبقات مقرمشة وهشّة من العجين تحتضن حشوة طرية من التفاح الطازج والتوابل، تُقدَّم مع كريمة الفانيلا الناعمة.',
+      descEn: 'Crisp, flaky pastry around tender spiced fresh apple, served with smooth vanilla cream.' },
+    { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 24, cal: null, img: 'img/cinnamon-roll.webp', photo: true,
+      descAr: 'لفائف القرفة الطرية بالجزر وشراب القيقب، تعلوها كريمة ناعمة وكرمبل مقرمش مع البيكان والتوت البري.',
+      descEn: 'Soft carrot cinnamon roll with maple, topped with silky cream, crumble, pecans and cranberries.' },
+
+    /* الكيك والحلويات */
+    { id: 'chocolate-caramel-fudge', cat: 'cakes', best: true, bestImg: 'img/bs-fudge.webp', en: 'Chocolate Caramel Fudge', ar: 'فدج الشوكولاتة بالكراميل', price: 26, cal: null, img: 'img/p-fudge.webp',
+      descAr: 'كيكة شوكولاتة غنية مشرّبة بجاناش الشوكولاتة الداكنة مع طبقة وفيرة من الكراميل المحضّر على طريقة لي كيكري.',
+      descEn: 'Rich chocolate cake soaked in dark ganache under a generous layer of our house caramel.' },
+    { id: 'mille-feuille', cat: 'cakes', best: true, bestImg: 'img/bs-mille-feuille.webp', en: 'Le Cakéry Mille-Feuille', ar: 'لي كيكري ميلفيه', price: 26, cal: null, img: 'img/p-mille-feuille.webp',
+      descAr: 'طبقات الميلفيه المقرمشة مع كريم الباتيسير وكرنشي البيكان والشوكولاتة البلجيكية.',
+      descEn: 'Crisp mille-feuille layers with crème pâtissière, pecan crunch and Belgian chocolate.' },
+    { id: 'sticky-date', cat: 'cakes', best: true, bestImg: 'img/bs-sticky-date.webp', en: 'Sticky Date Pudding', ar: 'بودينغ التمر', price: 26, cal: null, img: 'img/p-sticky-date.webp',
+      descAr: 'كيكة تمر غنية بالتوابل الدافئة مشرّبة بالتوفي، تُقدَّم مع كرمبل اللوز وآيسكريم الفانيلا.',
+      descEn: 'Spiced date cake soaked in toffee, with almond crumble and vanilla ice cream.' },
+    { id: 'honey-pistachio', cat: 'cakes', en: 'Honey Cake with Pistachio & Raspberry', ar: 'كيكة العسل الروسية بالفستق والرازبيري', price: 26, cal: null, img: 'img/p-honey-pistachio.webp',
+      descAr: 'طبقات رقيقة من كيكة العسل الروسية الطرية بالفستق، تتخللها كريمة الفستق الغنية وكومبوت الرازبيري المنعش.',
+      descEn: 'Thin layers of Russian honey cake with pistachio cream and bright raspberry compote.' },
+    { id: 'tropical-mango', cat: 'cakes', en: 'Tropical Mango Cake', ar: 'كيكة المانجو الاستوائية', price: 26, cal: null, img: 'img/p-mango.webp',
+      descAr: 'مزيج استوائي فريد: كيكة الفانيلا تعلوها طبقات من موس المانجو وكريمة جوز الهند الناعمة والباشن فروت المنعش.',
+      descEn: 'Vanilla sponge under mango mousse, silky coconut cream and fresh passion fruit.' },
+    { id: 'no-1957', cat: 'cakes', en: 'No. 1957', ar: 'كيكة 1957', price: 26, cal: null, img: 'img/p-no-1957.webp',
+      descAr: 'طبقات من كيكة الشوكولاتة الهشة مع كراميل غني ممزوج بالبيكان المحمّص وجوز الهند الرطب.',
+      descEn: 'Light chocolate layers with rich caramel, toasted pecans and moist coconut.' },
+    { id: 'triple-cherry', cat: 'cakes', en: 'Triple Cherry', ar: 'تريبل تشيري', price: 26, cal: null, img: 'img/p-triple-cherry.webp',
+      descAr: 'ثلاثية لا تُقاوم من التشيز كيك الكريمي والكرز الأسود الحلو وجاناش الشوكولاتة الداكنة، على قاعدة من بسكويت الشوكولاتة المقرمش.',
+      descEn: 'Creamy cheesecake, sweet black cherries and dark ganache on a crisp chocolate biscuit base.' },
+    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Tea Cake & Orange', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 26, cal: null, img: 'img/earl-grey-orange.webp',
+      descAr: 'لوف كيك زاخر بنكهات الشاي والحمضيات والبرغموت، يُقدَّم مع كريمة التشيز كيك وكورد البرتقال المنعش.',
+      descEn: 'Loaf cake rich with tea, citrus and bergamot, with cheesecake cream and fresh orange curd.' },
+
+    /* احتفالات صغيرة */
+    { id: 'happy-pops', cat: 'celebrations', en: 'Happy Pops', ar: 'هابي بوبز', price: 26, cal: null, img: 'img/p-happy-pops.webp',
+      descAr: 'كرة من كيك الشوكولاتة الطري ممزوجة بجاناش الشوكولاتة الداكنة، ومغلّفة بشوكولاتة الحليب.',
+      descEn: 'Soft chocolate cake blended with dark ganache, dipped in milk chocolate.' },
+
+    /* الماتشا (تظهر داخل المشروبات، ولها صفحة صور خاصة) */
+    { id: 'cloud-matcha', cat: 'matcha', en: 'Cloud Matcha', ar: 'كلاود ماتشا', price: 23, cal: null, img: 'img/m-cloud.webp', tint: '#B8C98F',
+      descAr: 'ماتشا ناعمة فوق حليب بارد، تعلوها رغوة كثيفة كالغيم.', descEn: 'Smooth matcha over cold milk, crowned with a thick, cloud-like foam.' },
+    { id: 'mango-matcha', cat: 'matcha', en: 'Mango Matcha', ar: 'مانجو ماتشا', price: 23, cal: null, img: 'img/m-mango.webp', tint: '#F1B23A',
+      descAr: 'ماتشا فوق حليب بارد مع هريس المانجو الطازج.', descEn: 'Matcha over cold milk with fresh mango purée.' },
+    { id: 'blush-matcha', cat: 'matcha', en: 'Blush Matcha', ar: 'بلش ماتشا', price: 23, cal: null, img: 'img/m-blush.webp', tint: '#C9364F',
+      descAr: 'ماتشا مع حليب بارد وطبقة من التوت الأحمر.', descEn: 'Matcha with cold milk over a layer of red berries.' }
+  ],
+  matchaPoster: 'img/m-poster.webp',
+
+  /* ---------- القهوة والمشروبات ----------
+     temp: ['hot'] حار فقط، ['iced'] بارد فقط، ['hot','iced'] الاثنين
+     origin: بطاقة المحصول (تظهر تحت الصنف) */
+  drinks: [
+    { group: 'Espresso', groupAr: 'الإسبريسو', rows: [
+      { en: 'Espresso', ar: 'إسبريسو', price: 11, cal: null, temp: ['hot'] },
+      { en: 'Premium Espresso', ar: 'إسبريسو فاخر', price: 14, cal: null, temp: ['hot'] },
+      { en: 'Freddo', ar: 'فريدو', price: 13, cal: null, temp: ['iced'] },
+      { en: 'Premium Freddo', ar: 'فريدو فاخر', price: 17, cal: null, temp: ['iced'] },
+      { en: 'Americano', ar: 'أمريكانو', price: 13, cal: null, temp: ['hot', 'iced'] } ] },
+    { group: 'V60', groupAr: 'V60', noteAr: 'قهوة مقطّرة من محاصيل مختارة', noteEn: 'Filter coffee from selected origins', rows: [
+      { en: 'Colombia', ar: 'كولومبيا', price: 18, cal: null, temp: ['hot', 'iced'],
+        origin: { img: 'img/o-colombia.webp', countryAr: 'كولومبيا', countryEn: 'Colombia', farmAr: 'فيلا', farmEn: 'Villa', varietyAr: 'كاتورا', varietyEn: 'Caturra', processAr: 'مجفف', processEn: 'Natural', altitude: '2100', notesAr: 'تفاح · توت · شوكولاتة', notesEn: 'Apple · Berries · Chocolate' } },
+      { en: 'Premium', ar: 'فاخر', price: 24, cal: null, temp: ['hot', 'iced'],
+        origin: { img: 'img/o-yemen.webp', countryAr: 'اليمن', countryEn: 'Yemen', farmAr: '', farmEn: '', varietyAr: '', varietyEn: '', processAr: 'مجفف لاهوائي', processEn: 'Natural Anaerobic', altitude: '2300', notesAr: 'يوسفي · خوخ أصفر · تين', notesEn: 'Mandarin · Yellow Peach · Fig' } },
+      { en: 'Chelchele', ar: 'شيلشلي', price: 18, cal: null, temp: ['hot', 'iced'],
+        origin: { img: 'img/o-ethiopia.webp', countryAr: 'إثيوبيا', countryEn: 'Ethiopia', farmAr: 'شيلشلي', farmEn: 'Chelchele', varietyAr: 'كورومي', varietyEn: 'Kurume', processAr: 'مجففة', processEn: 'Natural', altitude: '2100', notesAr: 'فراولة · توت أسود · شوكولاتة', notesEn: 'Strawberry · Blackcurrant · Chocolate' } } ] },
+    { group: 'Coffee of the Day', groupAr: 'قهوة اليوم', rows: [
+      { en: 'Coffee of the Day', ar: 'قهوة اليوم', price: 11, cal: null, temp: ['hot', 'iced'] } ] },
+    { group: 'Milk-based', groupAr: 'مشروبات الحليب', rows: [
+      { en: 'Latte', ar: 'لاتيه', price: 15, cal: null, temp: ['hot', 'iced'] },
+      { en: 'Cappuccino', ar: 'كابتشينو', price: 15, cal: null, temp: ['hot'] },
+      { en: 'Flat White', ar: 'فلات وايت', price: 14, cal: null, temp: ['hot'] },
+      { en: 'Cortado', ar: 'كورتادو', price: 13, cal: null, temp: ['hot'] },
+      { en: 'Spanish Latte', ar: 'سبانش لاتيه', price: 17, cal: null, temp: ['hot', 'iced'] } ] },
+    { group: 'Matcha', groupAr: 'الماتشا', matcha: true },
+    { group: 'Cold Drinks', groupAr: 'المشروبات الباردة', rows: [
+      { en: 'Iced Le Cakéry', ar: 'آيس لي كيكري', price: 22, cal: null, temp: ['iced'] },
+      { en: 'Hibiscus', ar: 'كركديه', price: 16, cal: null, temp: ['iced'] },
+      { en: 'Water', ar: 'ماء', price: 1, cal: 0 } ] }
+  ]
+};
