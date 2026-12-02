@@ -129,7 +129,7 @@ img{max-width:100%;display:block}
 .hero-top .wordmark{height:14px;width:96px;color:var(--cream)}
 .hero h1{margin:0 0 18px;font-family:var(--label);font-weight:200;font-size:clamp(26px,8vw,35px);line-height:1.08;letter-spacing:.05em;text-transform:uppercase}
 .hero h1 span{display:block}
-.hero h1 em{font-style:normal;font-family:var(--display);font-size:1.32em;letter-spacing:.02em;text-transform:none;color:var(--butter);line-height:.9}
+.hero h1 em{font-style:normal;font-family:var(--label);font-weight:300;font-size:1.22em;letter-spacing:.05em;text-transform:uppercase;color:var(--butter);line-height:1}
 .cta{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--accent);color:var(--choc-deep);box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s}
 .cta .ar-d{font-size:18px;font-weight:700;line-height:1}
 .cta svg{width:16px;height:16px}
@@ -137,7 +137,7 @@ img{max-width:100%;display:block}
 .menu-list{padding-block:28px 26px}
 .menu-list h2{margin:0 0 14px;font-family:var(--display);font-weight:400;font-size:38px;line-height:1;letter-spacing:.06em}
 .menu-list h2 small{display:block;font-family:var(--ar-display);font-size:18px;letter-spacing:0;color:var(--ink-3);margin-top:4px}
-.cat-link{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);transition:padding .3s}
+.cat-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);transition:padding .3s}
 .cat-link:last-child{border-bottom:1px solid var(--line)}
 .cat-link .n{font-family:var(--display);font-size:13px;color:var(--ink-3)}
 .cat-link .t{display:grid;gap:2px;min-width:0}
@@ -148,7 +148,7 @@ img{max-width:100%;display:block}
 .cat-link:hover{padding-inline-start:6px}
 .band{position:relative;grid-row:1 / span 2;grid-column:2;overflow:hidden;background:var(--butter);display:flex;justify-content:center;isolation:isolate}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;filter:sepia(.4) saturate(.8);z-index:-1;mix-blend-mode:multiply}
-.band-text{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(52px,15vw,74px);line-height:1;letter-spacing:.07em;white-space:nowrap;padding-block:34px;align-self:center}
+.band-text{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font-family:var(--display);color:var(--choc);font-size:clamp(38px,11vw,54px);line-height:1;letter-spacing:.07em;white-space:nowrap;padding-block:34px;align-self:center}
 .band-season{position:absolute;bottom:16px;left:0;right:0;text-align:center;display:grid;gap:2px;color:var(--choc)}
 .band-season b{font-weight:500;font-size:9px;letter-spacing:.26em;text-transform:uppercase}
 .band-season .ar-d{font-size:14px}
@@ -192,6 +192,9 @@ img{max-width:100%;display:block}
 .tile{position:relative;aspect-ratio:1;background:var(--cream);overflow:hidden}
 .tile img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile.photo img{object-fit:cover;mix-blend-mode:normal}
+.tile.cut{background:none}
+.tile.cut img{mix-blend-mode:normal;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.sheet .tile.cut{background:radial-gradient(70% 60% at 50% 55%,var(--choc-soft),var(--choc) 75%)}
 .item:hover .tile img{transform:scale(1.05)}
 .badge{justify-self:start;display:inline-flex;gap:6px;align-items:center;padding:3px 7px 2px;background:var(--butter);color:var(--choc);font-size:8px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 .badge .ar{font-size:9.5px;letter-spacing:0}
@@ -215,21 +218,31 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .sheet .tile.photo img{padding:0}
 .sheet-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(46,34,32,.85);color:var(--cream);display:grid;place-items:center;z-index:2}
 .sheet-close svg{width:16px;height:16px}
-.sheet-body{display:grid;gap:8px;padding-top:20px}
-.sheet h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,38px);line-height:1;text-wrap:balance}
+.sheet-body{display:grid;gap:3px;padding-top:18px}
+.sheet h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,7vw,29px);line-height:1.05;text-wrap:balance}
 .sheet .nm-ar{font-family:var(--ar-display);font-size:23px;color:var(--butter);text-align:left}
-.sheet .d{margin:6px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.sheet .d{margin:10px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14.5px;line-height:1.75;color:var(--ink-2)}
 .sheet .d-en{margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
-.sheet .ptag{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);justify-content:space-between}
+.sheet .ptag{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
 .sheet .price{font-size:30px}
 
 /* ---------- best sellers page ---------- */
-.bs-head{padding-block:40px 30px;text-align:center;display:grid;justify-items:center;gap:8px}
+.bs-head{background-color:var(--choc-deep);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 0L22 11L11 22L0 11Z' fill='%23362926'/%3E%3C/svg%3E");background-size:22px 22px;padding-block:40px 30px;text-align:center;display:grid;justify-items:center;gap:8px}
 .bs-head .k{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--butter)}
 .bs-head h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(46px,14vw,60px);line-height:.92;letter-spacing:.03em}
 .bs-head .ar-d{font-size:24px;color:var(--butter)}
 .bs-head p{margin:6px 0 0;max-width:34ch;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
 .bs-head p.ar{margin:0;font-size:14px}
+.bs-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px}
+.bs-card{position:relative;margin:0;overflow:hidden;aspect-ratio:3/4;background:var(--choc-soft)}
+.bs-card.wide{grid-column:1 / -1;aspect-ratio:4/3.4}
+.bs-card img{width:100%;height:100%;object-fit:cover}
+.bs-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,34,32,0) 55%,rgba(46,34,32,.85))}
+.bs-card .lbl{position:absolute;top:10px;left:10px;z-index:1;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);background:rgba(66,49,47,.55);padding:5px 8px 4px}
+.bs-card figcaption{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;display:grid;gap:0}
+.bs-card figcaption b{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.1;color:var(--cream)}
+.bs-card.wide figcaption b{font-size:21px}
+.bs-card figcaption .ar-d{font-size:16px;line-height:1.3;color:var(--butter);text-align:left}
 .bs-item{position:relative;border-top:1px solid var(--line)}
 .bs-item .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
 .bs-item .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
@@ -255,11 +268,11 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .feat .stage{aspect-ratio:1;background:var(--cream);overflow:hidden;margin-bottom:18px}
 .feat .stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:5%}
 .feat .stage.photo img{object-fit:cover;mix-blend-mode:normal;padding:0}
-.feat .big{font-family:var(--display);font-weight:400;font-size:clamp(32px,9.5vw,42px);line-height:1;margin:0;text-wrap:balance}
-.feat .ar-d{font-size:22px;color:var(--butter);margin-top:4px;text-align:left}
-.feat .d{margin:12px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.9;color:var(--ink-2)}
-.feat .d-en{margin:6px 0 0;font-size:12px;line-height:1.65;color:var(--ink-3)}
-.feat .ptag{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);justify-content:space-between}
+.feat .big{font-family:var(--display);font-weight:400;font-size:clamp(26px,7.5vw,32px);line-height:1.05;margin:0;text-wrap:balance}
+.feat .ar-d{font-size:22px;color:var(--butter);margin-top:0;text-align:left}
+.feat .d{margin:10px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.feat .d-en{margin:2px 0 0;font-size:12px;line-height:1.65;color:var(--ink-3)}
+.feat .ptag{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 3px;background:var(--butter);color:var(--choc);font-size:8.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;width:max-content}
 .tag .ar{font-size:10px;letter-spacing:0;font-weight:500}
 .tag.season{background:var(--accent);color:var(--choc-deep)}
@@ -317,6 +330,30 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .m-link .ar-d{font-size:18px}
 .m-link svg{width:18px;height:18px;margin-right:6px}
 
+.ocard{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 14px;padding-block:16px;border-bottom:1px solid var(--line)}
+.ocard .oimg{aspect-ratio:4/5;overflow:hidden;background:var(--choc-deep)}
+.ocard .oimg img{width:100%;height:100%;object-fit:cover}
+.oinfo{display:grid;align-content:start;gap:5px;min-width:0}
+.oinfo > .ar-d{font-size:18px;color:var(--butter);line-height:1.2}
+.otop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.otop b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1}
+.otop .price{font-size:22px}
+.osub{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.oinfo .sub{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.ofacts{display:grid;margin-top:6px;border-top:1px solid var(--line)}
+.of{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k v" "e v";align-items:center;gap:0 8px;padding-block:6px;border-bottom:1px solid var(--line)}
+.of .k{grid-area:k;font-family:var(--ar-body);font-size:11px;color:var(--ink-3)}
+.of .e{grid-area:e;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.of .v{grid-area:v;justify-self:end;font-family:var(--ar-body);font-size:13.5px;color:var(--ink)}
+.onotes{grid-column:1 / -1;margin-top:10px;text-align:center;display:grid;gap:1px}
+.onotes .ar{font-size:14px;color:var(--butter)}
+.onotes small{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3)}
+.mrow{padding-block:22px;border-bottom:1px solid var(--line);display:grid;gap:3px;border-left:3px solid var(--t);padding-left:14px}
+.mrow .mh h2{margin:0;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.05}
+.mrow .mh .ar-d{font-size:21px;color:var(--butter);text-align:left;display:block}
+.mrow .d{margin:8px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.75;color:var(--ink-2)}
+.mrow .d-en{margin:0;font-size:12px;line-height:1.6;color:var(--ink-3)}
+.mrow .ptag{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
 /* ---------- matcha page ---------- */
 .poster{background:#EDE8EE}
 .poster img{width:100%;height:auto}
@@ -337,12 +374,12 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .spot .stage{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .spot .stage img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(66,49,47,.28))}
 .spot .stage.photo img{width:100%;height:100%;object-fit:cover;filter:none}
-.spot .meta{padding:20px 20px 22px;display:grid;gap:6px;border-top:1px solid rgba(66,49,47,.14)}
-.spot .nm{font-family:var(--display);font-size:36px;line-height:1}
+.spot .meta{padding:20px 20px 22px;display:grid;gap:3px;border-top:1px solid rgba(66,49,47,.14)}
+.spot .nm{font-family:var(--display);font-size:29px;line-height:1.05}
 .spot .ar-d{font-size:22px;color:rgba(66,49,47,.85);text-align:left}
-.spot .d{margin:4px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.85;color:rgba(66,49,47,.88)}
+.spot .d{margin:8px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.85;color:rgba(66,49,47,.88)}
 .spot .d-en{margin:0;font-size:12px;color:rgba(66,49,47,.62)}
-.spot .ptag{margin-top:10px;padding-top:12px;border-top:1px solid rgba(66,49,47,.14);justify-content:space-between}
+.spot .ptag{margin-top:8px;padding-top:10px;border-top:1px solid rgba(66,49,47,.14);justify-content:space-between}
 .spot .price{color:var(--choc);font-size:30px}
 .spot .price small,.spot .kcal{color:rgba(66,49,47,.6)}
 
@@ -396,7 +433,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
       </div>
       <a class="band" href="#season" aria-label="LE CAKÉRY Seasons">
         <img id="band-img" alt="">
-        <span class="band-text">LE CAKÉRY SEASONS</span>
+        <span class="band-text">LE CAKÉRY’S SEASONS</span>
         <span class="band-season"><b id="band-en"></b><span class="ar-d" id="band-ar"></span></span>
       </a>
       <nav class="menu-list wrap" aria-label="Menu sections">
@@ -474,7 +511,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   const best = live.filter(i => i.best);
   const sections = [{ id: 'best', en: 'Best Sellers', ar: 'الأكثر طلباً', hl: true }, ...M.categories];
   $('#cat-links').innerHTML = sections.map((c, k) =>
-    `<a class="cat-link${c.hl ? ' hl' : ''}" href="#${c.id}"><span class="n">0${k + 1}</span><span class="t"><b>${esc(c.en)}</b><span class="ar">${esc(c.ar)}</span></span>${arrow}</a>`).join('');
+    `<a class="cat-link${c.hl ? ' hl' : ''}" href="#${c.id}"><span class="t"><b>${esc(c.en)}</b><span class="ar">${esc(c.ar)}</span></span>${arrow}</a>`).join('');
   $('#bs-teaser').innerHTML = `<div class="sec-head"><h3>Best Sellers</h3><span class="ar-d">الأكثر طلباً</span></div>
     <div class="triptych">${best.map(i => `<figure><div class="ph"><img src="${i.bestImg || i.img}" alt="${esc(i.en)}" loading="lazy"></div>
       <figcaption><b>${esc(i.en)}</b><span class="ar">${esc(i.ar)}</span></figcaption></figure>`).join('')}</div>
@@ -494,7 +531,8 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   };
   const isSeason = i => i.season || i.cat === 'season';
   const badge = i => i.best ? '<span class="badge">Best seller · <span class="ar">الأكثر طلباً</span></span>' : isSeason(i) ? `<span class="badge season">${esc(S.nameEn)} · <span class="ar">${esc(S.nameAr)}</span></span>` : '';
-  const tile = (i, extra = '') => i.img ? `<div class="tile${i.photo ? ' photo' : ''}">${extra}<img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>` : '';
+  const cutOf = i => /^img\/p-/.test(i.img || '') ? i.img.replace('img/p-', 'img/c-') : '';
+  const tile = (i, extra = '') => i.img ? (cutOf(i) ? `<div class="tile cut">${extra}<img src="${cutOf(i)}" alt="${esc(i.en)}" loading="lazy"></div>` : `<div class="tile${i.photo ? ' photo' : ''}">${extra}<img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>`) : '';
   const plus = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v8M1 5h8"/></svg>';
   const itemRow = (i, k) => `<button type="button" class="item rise" style="--i:${k}" data-item="${i.id}" aria-label="${esc(i.en)}, ${i.price} ${esc(M.brand.currency.en)}">
       ${tile(i)}
@@ -534,17 +572,14 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
       <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('') + nextLink('season');
 
   /* ---------- best sellers (full page, magazine) ---------- */
-  $('#v-best').innerHTML = `<header class="bs-head wrap p-diamond" style="padding-inline:20px">
+  $('#v-best').innerHTML = `<header class="bs-head wrap" style="padding-inline:20px">
       <span class="k">Le Cakéry</span><h1>Best Sellers</h1><span class="ar-d">الأكثر طلباً</span>
       <p>${esc(M.bestIntroEn)}</p><p class="ar">${esc(M.bestIntroAr)}</p></header>` +
-    best.map((i, k) => `<article class="bs-item"><div class="ph"><img src="${i.bestImg || i.img}" alt="${esc(i.en)}" ${k ? 'loading="lazy"' : ''}>
-        <span class="no">No. 0${k + 1}</span>
-        <div class="over wrap"><h2>${esc(i.en)}</h2><div class="ar-d">${esc(i.ar)}</div></div></div>
-      <div class="below wrap"><p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('') + nextLink('best');
+    `<div class="bs-grid">${best.map((i, k) => `<figure class="bs-card${k === 2 ? ' wide' : ''}"><img src="${i.bestImg || i.img}" alt="${esc(i.en)}" ${k ? 'loading="lazy"' : ''}><span class="lbl">Best seller</span><figcaption><b>${esc(i.en)}</b><span class="ar-d">${esc(i.ar)}</span></figcaption></figure>`).join('')}</div>` + nextLink('best');
 
   /* ---------- cakes ---------- */
   $('#v-cakes').innerHTML = `<div class="strip p-pastel" aria-hidden="true"></div>` +
-    head('Cakes & Desserts', 'الكيك والحلويات', 'Made in our kitchen every morning. Tap any item for details.', 'تُحضَّر في مطبخنا كل صباح. اضغط على أي صنف للتفاصيل.') +
+    head('Cakes & Desserts', 'الكيك والحلويات', 'Made in our bakery every morning. Tap any item for details.', 'تُحضَّر في مخبزنا كل صباح. اضغط على أي صنف للتفاصيل.') +
     `<div class="list wrap">${byCat('cakes').map(itemRow).join('')}</div>` + nextLink('cakes');
 
   /* ---------- bakery ---------- */
@@ -556,18 +591,19 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   /* ---------- drinks (coffee + matcha + cold) ---------- */
   const T = { hot: ['Hot', 'حار'], iced: ['Iced', 'بارد'] };
   const temps = t => (t || []).map(x => `<span class="temp ${x}"><i></i>${T[x][0]} <span class="ar">${T[x][1]}</span></span>`).join('');
-  const origin = o => `<div class="origin"><div class="ill"><img src="${o.img}" alt="" loading="lazy"><div class="cn"><b>${esc(o.countryEn)}</b><span class="ar-d">${esc(o.countryAr)}</span></div></div>
-      <div class="facts" style="grid-template-columns:repeat(${[o.varietyAr, o.processAr, o.altitude].filter(Boolean).length},1fr)">${[o.varietyAr ? ['السلالة', o.varietyAr, o.varietyEn] : null, o.processAr ? ['المعالجة', o.processAr, o.processEn] : null, o.altitude ? ['الارتفاع', o.altitude + ' م', o.altitude + ' m'] : null].filter(Boolean)
-        .map(f => `<div><span class="k">${f[0]}</span><span class="v">${esc(f[1])}</span><span class="e">${esc(f[2])}</span></div>`).join('')}</div>
-      <div class="notes"><span class="ar">${esc(o.notesAr)}</span><small>${esc(o.notesEn)}</small></div></div>`;
-  const drinkRow = r => `<div class="drink"><div class="nm"><b>${esc(r.en)}</b><span class="ar">${esc(r.ar)}</span></div>
-      <div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>${price(r.price)}${r.origin ? origin(r.origin) : ''}</div>`;
+  const fact = (k, v, e) => v ? `<div class="of"><span class="k">${k}</span><span class="v">${esc(v)}</span>${e ? `<span class="e">${esc(e)}</span>` : ''}</div>` : '';
+  const originCard = r => { const o = r.origin; return `<article class="ocard">
+      <div class="oimg"><img src="${o.img}" alt="${esc(o.countryEn)}" loading="lazy"></div>
+      <div class="oinfo"><span class="ar-d">${esc(o.countryAr)}</span>
+        <div class="otop"><b>${esc(r.en === o.countryEn ? o.countryEn : r.en)}</b>${price(r.price)}</div>
+        ${r.en !== o.countryEn ? `<span class="osub">${esc(o.countryEn)}</span>` : ''}
+        <div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>
+        <div class="ofacts">${fact('السلالة', o.varietyAr, o.varietyEn)}${fact('المعالجة', o.processAr, o.processEn)}${fact('الارتفاع', o.altitude ? o.altitude + ' م' : '', o.altitude ? o.altitude + ' m' : '')}</div></div>
+      <div class="onotes"><span class="ar">${esc(o.notesAr)}</span><small>${esc(o.notesEn)}</small></div></article>`; };
+  const drinkRow = r => r.origin ? originCard(r) : `<div class="drink"><div class="nm"><b>${esc(r.en)}</b><span class="ar">${esc(r.ar)}</span></div>
+      <div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>${price(r.price)}</div>`;
   const matchaItems = byCat('matcha');
   const groups = M.drinks.map(g => {
-    if (g.matcha) return `<section class="group" id="g-matcha"><div class="group-h"><h2>${esc(g.group)}</h2><span class="ar-d">${esc(g.groupAr)}</span></div>
-      ${matchaItems.map(i => `<a class="m-row" href="#matcha" style="--t:${i.tint}"><span class="th"><img src="${i.img}" alt="" loading="lazy"></span>
-        <span class="nm"><b>${esc(i.en)}</b><span class="ar">${esc(i.ar)}</span>${kcal(i.cal)}</span>${price(i.price)}</a>`).join('')}
-      <a class="m-link" href="#matcha"><img src="${M.matchaPoster}" alt="" loading="lazy"><span><b>See the matcha</b><span class="ar-d">شاهد صور الماتشا</span></span>${arrow}</a></section>`;
     if (g.rows.length === 1 && g.group === g.rows[0].en) {
       const r = g.rows[0];
       return `<div class="daily"><span class="k">Daily pour · <span class="ar">محصول جديد كل يوم</span></span><h3>${esc(r.en)}</h3><span class="ar-d">${esc(r.ar)}</span><div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>${price(r.price)}</div>`;
@@ -583,10 +619,8 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   /* ---------- matcha (each kind on its own) ---------- */
   $('#v-matcha').innerHTML = `<div class="poster"><img src="${M.matchaPoster}" alt="Mango, Cloud and Blush matcha"></div>` +
     head('Matcha', 'الماتشا', 'Three ways to get obsessed with our matcha', 'ثلاث طرق لتقع في حب الماتشا') +
-    matchaItems.map((i, k) => `<article class="cup" style="--t:${i.tint}"><div class="ph"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"><span class="no">0${k + 1}</span></div>
-      <div class="body wrap"><h2>${esc(i.en.replace(/ Matcha$/, ''))} <i>Matcha</i></h2><span class="ar-d">${esc(i.ar)}</span>
-      <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('') +
-    `<div class="page-end wrap"><a href="#drinks">Back to drinks <span class="ar">رجوع للمشروبات</span>${arrow}</a></div>` + nextLink('matcha');
+    `<div class="wrap">${matchaItems.map(i => `<article class="mrow" style="--t:${i.tint}"><div class="mh"><h2>${esc(i.en)}</h2><span class="ar-d">${esc(i.ar)}</span></div>
+      <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</article>`).join('')}</div>` + nextLink('matcha');
 
   /* ---------- little celebrations ---------- */
   $('#v-celebrations').innerHTML = head('Little Celebrations', 'احتفالات صغيرة', 'For birthdays, thank-yous and every small reason', 'لأعياد الميلاد وكل مناسبة صغيرة') +

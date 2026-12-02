@@ -37,8 +37,8 @@ window.MENU = {
   },
 
   /* ---------- الأكثر طلباً (صفحة كاملة) ---------- */
-  bestIntroEn: 'The three our guests return for. Made in our kitchen every morning.',
-  bestIntroAr: 'الأصناف التي يعود إليها ضيوفنا في كل زيارة، تُحضَّر في مطبخنا كل صباح.',
+  bestIntroEn: 'The three our guests return for. Made in our bakery every morning.',
+  bestIntroAr: 'الأصناف التي يعود إليها ضيوفنا في كل زيارة، تُحضَّر في مخبزنا كل صباح.',
 
   /* ---------- الأقسام ---------- */
   categories: [
@@ -92,22 +92,22 @@ window.MENU = {
     { id: 'triple-cherry', cat: 'cakes', en: 'Triple Cherry', ar: 'تريبل تشيري', price: 27, cal: 320, allergens: ['egg', 'milk', 'gluten'], img: 'img/p-triple-cherry.webp',
       descAr: 'ثلاثية لا تُقاوم من التشيز كيك الكريمي والكرز الأسود الحلو وجاناش الشوكولاتة الداكنة، على قاعدة من بسكويت الشوكولاتة المقرمش.',
       descEn: 'Creamy cheesecake, sweet black cherries and dark ganache on a crisp chocolate biscuit base.' },
-    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Tea Cake & Orange', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 19, cal: 220, allergens: ['egg', 'milk', 'gluten'], img: 'img/earl-grey-orange.webp',
+    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Loaf with Orange Curd', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 19, cal: 220, allergens: ['egg', 'milk', 'gluten'], img: 'img/earl-grey-orange.webp',
       descAr: 'لوف كيك زاخر بنكهات الشاي والحمضيات والبرغموت، يُقدَّم مع كريمة التشيز كيك وكورد البرتقال المنعش.',
       descEn: 'Loaf cake rich with tea, citrus and bergamot, with cheesecake cream and fresh orange curd.' },
 
     /* احتفالات صغيرة */
-    { id: 'happy-pops', cat: 'celebrations', en: 'Happy Pops', ar: 'هابي بوبز', price: 26, cal: null, img: 'img/p-happy-pops.webp',
+    { id: 'happy-pops', cat: 'cakes', en: 'Happy Pops', ar: 'هابي بوبز', price: 13, cal: null, img: 'img/p-happy-pops.webp',
       descAr: 'كرة من كيك الشوكولاتة الطري ممزوجة بجاناش الشوكولاتة الداكنة، ومغلّفة بشوكولاتة الحليب.',
       descEn: 'Soft chocolate cake blended with dark ganache, dipped in milk chocolate.' },
 
     /* الماتشا (تظهر داخل المشروبات، ولها صفحة صور خاصة) */
     { id: 'cloud-matcha', cat: 'matcha', en: 'Cloud Matcha', ar: 'كلاود ماتشا', price: 23, cal: null, img: 'img/m-cloud.webp', tint: '#B8C98F',
-      descAr: 'ماتشا ناعمة فوق حليب بارد، تعلوها رغوة كثيفة كالغيم.', descEn: 'Smooth matcha over cold milk, crowned with a thick, cloud-like foam.' },
+      descAr: 'ماتشا احتفالية فاخرة غنيّة بنكهة الفانيلا، يعلوها فوم الفانيلا الناعم وفوم الماتشا.', descEn: 'Premium ceremonial-grade matcha with a rich vanilla flavor, topped with silky vanilla foam and matcha foam.' },
     { id: 'mango-matcha', cat: 'matcha', en: 'Mango Matcha', ar: 'مانجو ماتشا', price: 23, cal: null, img: 'img/m-mango.webp', tint: '#F1B23A',
-      descAr: 'ماتشا فوق حليب بارد مع هريس المانجو الطازج.', descEn: 'Matcha over cold milk with fresh mango purée.' },
+      descAr: 'ماتشا احتفالية فاخرة غنيّة بسموذي المانجو الطازجة وكريمة المانجو.', descEn: 'Premium ceremonial-grade matcha with a rich blend of fresh mango smoothie and mango cream.' },
     { id: 'blush-matcha', cat: 'matcha', en: 'Blush Matcha', ar: 'بلش ماتشا', price: 23, cal: null, img: 'img/m-blush.webp', tint: '#C9364F',
-      descAr: 'ماتشا مع حليب بارد وطبقة من التوت الأحمر.', descEn: 'Matcha with cold milk over a layer of red berries.' }
+      descAr: 'ماتشا احتفالية فاخرة مع بيوريه الرازبيري المنعش والفراولة الطازجة.', descEn: 'Premium ceremonial-grade matcha with refreshing raspberry purée and fresh strawberries.' }
   ],
   matchaPoster: 'img/m-poster.webp',
 
@@ -136,7 +136,6 @@ window.MENU = {
       { en: 'Flat White', ar: 'فلات وايت', price: 14, cal: null, temp: ['hot'] },
       { en: 'Cortado', ar: 'كورتادو', price: 13, cal: null, temp: ['hot'] },
       { en: 'Spanish Latte', ar: 'سبانش لاتيه', price: 17, cal: null, temp: ['hot', 'iced'] } ] },
-    { group: 'Matcha', groupAr: 'الماتشا', matcha: true },
     { group: 'Cold Drinks', groupAr: 'المشروبات الباردة', rows: [
       { en: 'Iced Le Cakéry', ar: 'آيس لي كيكري', price: 22, cal: null, temp: ['iced'] },
       { en: 'Hibiscus', ar: 'كركديه', price: 16, cal: null, temp: ['iced'] },
