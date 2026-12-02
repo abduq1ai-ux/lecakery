@@ -83,7 +83,7 @@ window.MENU = {
     { id: 'sticky-date', cat: 'cakes', best: true, bestImg: 'img/bs-sticky-date.webp', en: 'Sticky Date Pudding', ar: 'بودينغ التمر', price: 21, cal: 380, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-sticky-date.webp',
       descAr: 'كيكة تمر غنية بالتوابل الدافئة مشرّبة بالتوفي، تُقدَّم مع كرمبل اللوز وآيسكريم الفانيلا.',
       descEn: 'Spiced date cake soaked in toffee, with almond crumble and vanilla ice cream.' },
-    { id: 'honey-pistachio', cat: 'cakes', en: 'Honey Cake with Pistachio & Raspberry', ar: 'كيكة العسل الروسية بالفستق والرازبيري', price: 26, cal: null, img: 'img/p-honey-pistachio.webp',
+    { id: 'honey-pistachio', cat: 'cakes', en: 'Honey Cake with Pistachio & Raspberry', ar: 'كيكة العسل الروسية بالفستق والرازبيري', price: 33, cal: null, img: 'img/p-honey-pistachio.webp',
       descAr: 'طبقات رقيقة من كيكة العسل الروسية الطرية بالفستق، تتخللها كريمة الفستق الغنية وكومبوت الرازبيري المنعش.',
       descEn: 'Thin layers of Russian honey cake with pistachio cream and bright raspberry compote.' },
     { id: 'tropical-mango', cat: 'cakes', en: 'Tropical Mango Cake', ar: 'كيكة المانجو الاستوائية', price: 25, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-mango.webp',
@@ -108,7 +108,7 @@ window.MENU = {
       descAr: 'توبر ذهبي لامع يزيّن كيكة عيد الميلاد.', descEn: 'A shiny gold topper for the birthday cake.' },
     { id: 'topper-grad', cat: 'celebrations', en: 'Congrats Grad Topper', ar: 'توبر تخرّج', price: 8, cal: null, img: 'img/cel-grad.webp',
       descAr: 'توبر أسود بقبعة التخرّج لاحتفال النجاح.', descEn: 'A black graduation-cap topper to celebrate the big day.' },
-    { id: 'number-candles', cat: 'celebrations', en: 'Number Candles', ar: 'شموع أرقام', price: 5, cal: null, img: 'img/cel-candles.webp',
+    { id: 'number-candles', cat: 'celebrations', en: 'Number Candles', ar: 'شموع أرقام', price: 8, cal: null, img: 'img/cel-candles.webp',
       descAr: 'شموع ذهبية بالأرقام من 0 إلى 9، السعر للشمعة الواحدة.', descEn: 'Gold number candles from 0 to 9, priced per candle.' },
 
     /* الماتشا (تظهر داخل المشروبات، ولها صفحة صور خاصة) */
