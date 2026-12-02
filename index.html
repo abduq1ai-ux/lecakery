@@ -122,7 +122,7 @@ img{max-width:100%;display:block}
 
 /* ---------- home ---------- */
 .home-grid{display:grid;grid-template-columns:minmax(0,1fr) 31%}
-.hero{position:relative;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 28px;isolation:isolate}
+.hero{position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 28px;isolation:isolate}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:40% 30%}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(46,34,32,.15) 10%,rgba(46,34,32,.3) 50%,rgba(46,34,32,.88))}
 .hero-top{position:absolute;top:18px;left:0;right:0}
@@ -134,10 +134,10 @@ img{max-width:100%;display:block}
 .cta .ar-d{font-size:18px;font-weight:700;line-height:1}
 .cta svg{width:16px;height:16px}
 .cta:hover{transform:translateY(-2px)}
-.menu-list{padding-block:28px 26px}
+.menu-list{padding-block:22px 18px}
 .menu-list h2{margin:0 0 14px;font-family:var(--display);font-weight:400;font-size:38px;line-height:1;letter-spacing:.06em}
 .menu-list h2 small{display:block;font-family:var(--ar-display);font-size:18px;letter-spacing:0;color:var(--ink-3);margin-top:4px}
-.cat-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);transition:padding .3s}
+.cat-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);transition:padding .3s}
 .cat-link:last-child{border-bottom:1px solid var(--line)}
 .cat-link .n{font-family:var(--display);font-size:13px;color:var(--ink-3)}
 .cat-link .t{display:grid;gap:2px;min-width:0}
@@ -268,6 +268,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .feat .stage{aspect-ratio:1;background:var(--cream);overflow:hidden;margin-bottom:18px}
 .feat .stage img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:5%}
 .feat .stage.photo img{object-fit:cover;mix-blend-mode:normal;padding:0}
+.feat .stage.tall{aspect-ratio:4/5}
 .feat .big{font-family:var(--display);font-weight:400;font-size:clamp(26px,7.5vw,32px);line-height:1.05;margin:0;text-wrap:balance}
 .feat .ar-d{font-size:22px;color:var(--butter);margin-top:0;text-align:left}
 .feat .d{margin:10px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.9;color:var(--ink-2)}
@@ -359,15 +360,16 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .poster img{width:100%;height:auto}
 .cup{padding-block:0 30px;border-top:1px solid var(--line)}
 .cup .ph{aspect-ratio:4/5;overflow:hidden;background:#EDE8EE;position:relative}
+.cup .ph img{object-position:50% 60%}
 .cup .ph img{width:100%;height:100%;object-fit:cover}
 .cup .ph .no{position:absolute;top:16px;left:20px;font-family:var(--display);font-size:14px;letter-spacing:.2em;color:var(--choc);background:rgba(255,251,235,.85);padding:5px 9px 4px}
-.cup .body{padding-top:18px;display:grid;gap:6px}
-.cup h2{margin:0;font-family:var(--display);font-weight:400;font-size:36px;line-height:1}
+.cup .body{padding-top:18px;display:grid;gap:3px}
+.cup h2{margin:0;font-family:var(--display);font-weight:400;font-size:29px;line-height:1.05}
 .cup h2 i{font-style:normal;color:var(--t)}
 .cup .ar-d{font-size:22px;color:var(--butter);text-align:left}
-.cup .d{margin:6px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.cup .d{margin:8px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:14px;line-height:1.85;color:var(--ink-2)}
 .cup .d-en{margin:0;font-size:12px;color:var(--ink-3)}
-.cup .ptag{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);justify-content:space-between}
+.cup .ptag{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
 
 /* ---------- celebrations / bakery ---------- */
 .spot{margin-block:4px 30px;background:var(--cream);color:var(--choc)}
@@ -567,7 +569,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
       <div class="note"><span>${esc(S.noteEn)}</span><span>·</span><span class="ar">${esc(S.noteAr)}</span></div>
     </div><span class="ghost" aria-hidden="true">${esc(S.nameEn)}</span></header>` +
     sItems.map(i => `<article class="feat"><div class="wrap">
-      <div class="stage${i.photo ? ' photo' : ''}"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>
+      <div class="stage${i.photo || i.seasonImg ? ' photo tall' : ''}"><img src="${i.seasonImg || i.img}" alt="${esc(i.en)}" loading="lazy"></div>
       <h2 class="big">${esc(i.en)}</h2><div class="ar-d">${esc(i.ar)}</div>
       <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('') + nextLink('season');
 
@@ -617,10 +619,10 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
     `<div class="wrap">${groups}</div>` + nextLink('drinks');
 
   /* ---------- matcha (each kind on its own) ---------- */
-  $('#v-matcha').innerHTML = `<div class="poster"><img src="${M.matchaPoster}" alt="Mango, Cloud and Blush matcha"></div>` +
-    head('Matcha', 'الماتشا', 'Three ways to get obsessed with our matcha', 'ثلاث طرق لتقع في حب الماتشا') +
-    `<div class="wrap">${matchaItems.map(i => `<article class="mrow" style="--t:${i.tint}"><div class="mh"><h2>${esc(i.en)}</h2><span class="ar-d">${esc(i.ar)}</span></div>
-      <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</article>`).join('')}</div>` + nextLink('matcha');
+  $('#v-matcha').innerHTML = head('Matcha', 'الماتشا', 'Premium ceremonial-grade matcha', 'ماتشا احتفالية فاخرة') +
+    matchaItems.map(i => `<article class="cup" style="--t:${i.tint}"><div class="ph"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>
+      <div class="body wrap"><h2>${esc(i.en)}</h2><span class="ar-d">${esc(i.ar)}</span>
+      <p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('') + nextLink('matcha');
 
   /* ---------- little celebrations ---------- */
   $('#v-celebrations').innerHTML = head('Little Celebrations', 'احتفالات صغيرة', 'For birthdays, thank-yous and every small reason', 'لأعياد الميلاد وكل مناسبة صغيرة') +

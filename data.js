@@ -52,13 +52,13 @@ window.MENU = {
   /* ---------- الأصناف ---------- */
   items: [
     /* الموسم */
-    { id: 'pumpkin-spice-cake', cat: 'season', en: 'Pumpkin Spice Cake', ar: 'بمبكن سبايس كيك', price: 33, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-pumpkin.webp',
+    { id: 'pumpkin-spice-cake', cat: 'season', en: 'Pumpkin Spice Cake', ar: 'بمبكن سبايس كيك', price: 33, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-pumpkin.webp', seasonImg: 'img/s-pumpkin.webp',
       descAr: 'طبقات من كيكة اليقطين الطرية وكريمة الجبن الغنية بالتوابل الدافئة: القرفة والزنجبيل وجوزة الطيب.',
       descEn: 'Soft pumpkin sponge layered with rich cream cheese, warmed with cinnamon, ginger and nutmeg.' },
-    { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-apple-strudel.webp',
+    { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-apple-strudel.webp', seasonImg: 'img/s-strudel.webp',
       descAr: 'طبقات مقرمشة وهشّة من العجين تحتضن حشوة طرية من التفاح الطازج والتوابل، تُقدَّم مع كريمة الفانيلا الناعمة.',
       descEn: 'Crisp, flaky pastry around tender spiced fresh apple, served with smooth vanilla cream.' },
-    { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 22, cal: 310, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/cinnamon-roll.webp', photo: true,
+    { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 22, cal: 310, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/s-cinnamon.webp', photo: true,
       descAr: 'لفائف القرفة الطرية بالجزر وشراب القيقب، تعلوها كريمة ناعمة وكرمبل مقرمش مع البيكان والتوت البري.',
       descEn: 'Soft carrot cinnamon roll with maple, topped with silky cream, crumble, pecans and cranberries.' },
 
@@ -102,11 +102,11 @@ window.MENU = {
       descEn: 'Soft chocolate cake blended with dark ganache, dipped in milk chocolate.' },
 
     /* الماتشا (تظهر داخل المشروبات، ولها صفحة صور خاصة) */
-    { id: 'cloud-matcha', cat: 'matcha', en: 'Cloud Matcha', ar: 'كلاود ماتشا', price: 23, cal: null, img: 'img/m-cloud.webp', tint: '#B8C98F',
+    { id: 'cloud-matcha', cat: 'matcha', en: 'Cloud Matcha', ar: 'كلاود ماتشا', price: 23, cal: null, img: 'img/mx-cloud.webp', tint: '#B8C98F',
       descAr: 'ماتشا احتفالية فاخرة غنيّة بنكهة الفانيلا، يعلوها فوم الفانيلا الناعم وفوم الماتشا.', descEn: 'Premium ceremonial-grade matcha with a rich vanilla flavor, topped with silky vanilla foam and matcha foam.' },
-    { id: 'mango-matcha', cat: 'matcha', en: 'Mango Matcha', ar: 'مانجو ماتشا', price: 23, cal: null, img: 'img/m-mango.webp', tint: '#F1B23A',
+    { id: 'mango-matcha', cat: 'matcha', en: 'Mango Matcha', ar: 'مانجو ماتشا', price: 23, cal: null, img: 'img/mx-mango.webp', tint: '#F1B23A',
       descAr: 'ماتشا احتفالية فاخرة غنيّة بسموذي المانجو الطازجة وكريمة المانجو.', descEn: 'Premium ceremonial-grade matcha with a rich blend of fresh mango smoothie and mango cream.' },
-    { id: 'blush-matcha', cat: 'matcha', en: 'Blush Matcha', ar: 'بلش ماتشا', price: 23, cal: null, img: 'img/m-blush.webp', tint: '#C9364F',
+    { id: 'blush-matcha', cat: 'matcha', en: 'Blush Matcha', ar: 'بلش ماتشا', price: 23, cal: null, img: 'img/mx-blush.webp', tint: '#C9364F',
       descAr: 'ماتشا احتفالية فاخرة مع بيوريه الرازبيري المنعش والفراولة الطازجة.', descEn: 'Premium ceremonial-grade matcha with refreshing raspberry purée and fresh strawberries.' }
   ],
   matchaPoster: 'img/m-poster.webp',
