@@ -33,7 +33,7 @@ window.MENU = {
     accentDeep: '#7A3B1C',
     noteEn: 'Limited for the season',
     noteAr: 'متوفّر لفترة الموسم فقط',
-    items: ['pumpkin-spice-cake', 'apple-strudel', 'cinnamon-roll']
+    items: ['pumpkin-spice-cake', 'apple-strudel', 'cinnamon-roll', 'pumpkin-spice-latte']
   },
 
   /* ---------- الأكثر طلباً (صفحة كاملة) ---------- */
@@ -58,6 +58,9 @@ window.MENU = {
     { id: 'apple-strudel', cat: 'season', en: 'Apple Strudel', ar: 'آبل سترودل', price: 24, cal: 366, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/p-apple-strudel.webp', seasonImg: 'img/s-strudel.webp',
       descAr: 'طبقات مقرمشة وهشّة من العجين تحتضن حشوة طرية من التفاح الطازج والتوابل، تُقدَّم مع كريمة الفانيلا الناعمة.',
       descEn: 'Crisp, flaky pastry around tender spiced fresh apple, served with smooth vanilla cream.' },
+    { id: 'pumpkin-spice-latte', cat: 'season', en: 'Pumpkin Spice Latte', ar: 'بمبكن سبايس لاتيه', price: 18, cal: null, img: 'img/s-latte.webp', seasonImg: 'img/s-latte.webp', photo: true,
+      descAr: 'مشروب دافئ يحضر في مخبز لي كيكري من هريس اليقطين الطازج وتوليفة من توابل الخريف تعلوه كريمة غنية.',
+      descEn: 'A warm drink made at LE CAKÉRY with fresh pumpkin purée and a blend of autumn spices, topped with rich cream.' },
     { id: 'cinnamon-roll', cat: 'bakery', season: true, en: 'Carrot & Maple Cinnamon Roll', ar: 'سينامون رول بالجزر والقيقب', price: 22, cal: 310, allergens: ['almond', 'walnut', 'egg', 'milk', 'gluten'], img: 'img/s-cinnamon.webp', photo: true,
       descAr: 'لفائف القرفة الطرية بالجزر وشراب القيقب، تعلوها كريمة ناعمة وكرمبل مقرمش مع البيكان والتوت البري.',
       descEn: 'Soft carrot cinnamon roll with maple, topped with silky cream, crumble, pecans and cranberries.' },
@@ -101,6 +104,13 @@ window.MENU = {
       descAr: 'كرة من كيك الشوكولاتة الطري ممزوجة بجاناش الشوكولاتة الداكنة، ومغلّفة بشوكولاتة الحليب.',
       descEn: 'Soft chocolate cake blended with dark ganache, dipped in milk chocolate.' },
 
+    { id: 'topper-birthday', cat: 'celebrations', en: 'Happy Birthday Topper', ar: 'توبر عيد ميلاد سعيد', price: 8, cal: null, img: 'img/cel-birthday.webp',
+      descAr: 'توبر ذهبي لامع يزيّن كيكة عيد الميلاد.', descEn: 'A shiny gold topper for the birthday cake.' },
+    { id: 'topper-grad', cat: 'celebrations', en: 'Congrats Grad Topper', ar: 'توبر تخرّج', price: 8, cal: null, img: 'img/cel-grad.webp',
+      descAr: 'توبر أسود بقبعة التخرّج لاحتفال النجاح.', descEn: 'A black graduation-cap topper to celebrate the big day.' },
+    { id: 'number-candles', cat: 'celebrations', en: 'Number Candles', ar: 'شموع أرقام', price: 5, cal: null, img: 'img/cel-candles.webp',
+      descAr: 'شموع ذهبية بالأرقام من 0 إلى 9، السعر للشمعة الواحدة.', descEn: 'Gold number candles from 0 to 9, priced per candle.' },
+
     /* الماتشا (تظهر داخل المشروبات، ولها صفحة صور خاصة) */
     { id: 'cloud-matcha', cat: 'matcha', en: 'Cloud Matcha', ar: 'كلاود ماتشا', price: 23, cal: null, img: 'img/mx-cloud.webp', tint: '#B8C98F',
       descAr: 'ماتشا احتفالية فاخرة غنيّة بنكهة الفانيلا، يعلوها فوم الفانيلا الناعم وفوم الماتشا.', descEn: 'Premium ceremonial-grade matcha with a rich vanilla flavor, topped with silky vanilla foam and matcha foam.' },
@@ -137,7 +147,8 @@ window.MENU = {
       { en: 'Cortado', ar: 'كورتادو', price: 13, cal: null, temp: ['hot'] },
       { en: 'Spanish Latte', ar: 'سبانش لاتيه', price: 17, cal: null, temp: ['hot', 'iced'] } ] },
     { group: 'Cold Drinks', groupAr: 'المشروبات الباردة', rows: [
-      { en: 'Iced Le Cakéry', ar: 'آيس لي كيكري', price: 22, cal: null, temp: ['iced'] },
+      { en: 'Iced Le Cakéry', ar: 'آيس لي كيكري', price: 22, cal: null, temp: ['iced'], img: 'img/d-iced-lecakery.webp',
+        descAr: 'اسبريسو غني، يعلوه فوم LE CAKÉRY المميز.', descEn: 'Rich espresso topped with the signature LE CAKÉRY foam.' },
       { en: 'Hibiscus', ar: 'كركديه', price: 16, cal: null, temp: ['iced'] },
       { en: 'Water', ar: 'ماء', price: 1, cal: 0 } ] }
   ]

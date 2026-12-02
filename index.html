@@ -375,6 +375,18 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 .spot{margin-block:4px 30px;background:var(--cream);color:var(--choc)}
 .spot .stage{aspect-ratio:1;display:grid;place-items:center;overflow:hidden}
 .spot .stage img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(66,49,47,.28))}
+.spot .stage.cel{background:#FBF1C9 url(img/cel-bg.webp) center/cover no-repeat}
+.spot .stage.cel img{width:74%;height:74%;filter:drop-shadow(0 12px 14px rgba(66,49,47,.22))}
+.dfeat{padding-block:16px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:start}
+.dfeat .ph{aspect-ratio:4/5;overflow:hidden;background:#EDE8EE}
+.dfeat .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.dfeat .body{display:grid;gap:4px;min-width:0}
+.dfeat .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dfeat .top b{font-weight:400;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.dfeat .ar-d{font-size:16px;color:var(--ink);text-align:left}
+.dfeat .d{margin:6px 0 0;font-family:var(--ar-body);direction:rtl;text-align:left;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.dfeat .d-en{margin:0 0 6px;font-size:11.5px;color:var(--ink-3)}
+.dfeat .sub{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .spot .stage.photo img{width:100%;height:100%;object-fit:cover;filter:none}
 .spot .meta{padding:20px 20px 22px;display:grid;gap:3px;border-top:1px solid rgba(66,49,47,.14)}
 .spot .nm{font-family:var(--display);font-size:29px;line-height:1.05}
@@ -602,7 +614,10 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
         <div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>
         <div class="ofacts">${fact('السلالة', o.varietyAr, o.varietyEn)}${fact('المعالجة', o.processAr, o.processEn)}${fact('الارتفاع', o.altitude ? o.altitude + ' م' : '', o.altitude ? o.altitude + ' m' : '')}</div></div>
       <div class="onotes"><span class="ar">${esc(o.notesAr)}</span><small>${esc(o.notesEn)}</small></div></article>`; };
-  const drinkRow = r => r.origin ? originCard(r) : `<div class="drink"><div class="nm"><b>${esc(r.en)}</b><span class="ar">${esc(r.ar)}</span></div>
+  const photoDrink = r => `<article class="dfeat"><div class="ph"><img src="${r.img}" alt="${esc(r.en)}" loading="lazy"></div>
+      <div class="body"><div class="top"><b>${esc(r.en)}</b>${price(r.price)}</div><span class="ar-d">${esc(r.ar)}</span>
+      ${r.descAr ? `<p class="d">${esc(r.descAr)}</p><p class="d-en">${esc(r.descEn)}</p>` : ''}<div class="sub">${temps(r.temp)}${kcal(r.cal)}</div></div></article>`;
+  const drinkRow = r => r.origin ? originCard(r) : r.img ? photoDrink(r) : `<div class="drink"><div class="nm"><b>${esc(r.en)}</b><span class="ar">${esc(r.ar)}</span></div>
       <div class="sub">${temps(r.temp)}${kcal(r.cal)}</div>${price(r.price)}</div>`;
   const matchaItems = byCat('matcha');
   const groups = M.drinks.map(g => {
@@ -626,7 +641,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
 
   /* ---------- little celebrations ---------- */
   $('#v-celebrations').innerHTML = head('Little Celebrations', 'احتفالات صغيرة', 'For birthdays, thank-yous and every small reason', 'لأعياد الميلاد وكل مناسبة صغيرة') +
-    `<div class="wrap">${byCat('celebrations').map(i => `<article class="spot"><div class="stage p-pastel"><img src="${i.img}" alt="${esc(i.en)}" style="mix-blend-mode:multiply;filter:none"></div>
+    `<div class="wrap">${byCat('celebrations').map(i => `<article class="spot"><div class="stage cel"><img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>
       <div class="meta"><span class="nm">${esc(i.en)}</span><span class="ar-d">${esc(i.ar)}</span><p class="d">${esc(i.descAr)}</p><p class="d-en">${esc(i.descEn)}</p>${ptag(i)}</div></article>`).join('')}</div>` + nextLink('celebrations');
 
   /* ---------- router ---------- */
