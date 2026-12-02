@@ -533,7 +533,7 @@ dialog.sheet::backdrop{background:rgba(20,14,13,.66);backdrop-filter:blur(3px)}
   };
   const isSeason = i => i.season || i.cat === 'season';
   const badge = i => i.best ? '<span class="badge">Best seller · <span class="ar">الأكثر طلباً</span></span>' : isSeason(i) ? `<span class="badge season">${esc(S.nameEn)} · <span class="ar">${esc(S.nameAr)}</span></span>` : '';
-  const cutOf = i => /^img\/p-/.test(i.img || '') ? i.img.replace('img/p-', 'img/c-') : '';
+  const cutOf = i => i.cut || (/^img\/p-/.test(i.img || '') ? i.img.replace('img/p-', 'img/c-') : '');
   const tile = (i, extra = '') => i.img ? (cutOf(i) ? `<div class="tile cut">${extra}<img src="${cutOf(i)}" alt="${esc(i.en)}" loading="lazy"></div>` : `<div class="tile${i.photo ? ' photo' : ''}">${extra}<img src="${i.img}" alt="${esc(i.en)}" loading="lazy"></div>`) : '';
   const plus = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 1v8M1 5h8"/></svg>';
   const itemRow = (i, k) => `<button type="button" class="item rise" style="--i:${k}" data-item="${i.id}" aria-label="${esc(i.en)}, ${i.price} ${esc(M.brand.currency.en)}">

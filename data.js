@@ -92,7 +92,7 @@ window.MENU = {
     { id: 'triple-cherry', cat: 'cakes', en: 'Triple Cherry', ar: 'تريبل تشيري', price: 27, cal: 320, allergens: ['egg', 'milk', 'gluten'], img: 'img/p-triple-cherry.webp',
       descAr: 'ثلاثية لا تُقاوم من التشيز كيك الكريمي والكرز الأسود الحلو وجاناش الشوكولاتة الداكنة، على قاعدة من بسكويت الشوكولاتة المقرمش.',
       descEn: 'Creamy cheesecake, sweet black cherries and dark ganache on a crisp chocolate biscuit base.' },
-    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Loaf with Orange Curd', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 19, cal: 220, allergens: ['egg', 'milk', 'gluten'], img: 'img/earl-grey-orange.webp',
+    { id: 'earl-grey-orange', cat: 'cakes', en: 'Earl Grey Loaf with Orange Curd', ar: 'كيكة شاي الإيرل غراي والبرتقال', price: 19, cal: 220, allergens: ['egg', 'milk', 'gluten'], img: 'img/earl-grey-orange.webp', cut: 'img/earl-grey-orange.webp',
       descAr: 'لوف كيك زاخر بنكهات الشاي والحمضيات والبرغموت، يُقدَّم مع كريمة التشيز كيك وكورد البرتقال المنعش.',
       descEn: 'Loaf cake rich with tea, citrus and bergamot, with cheesecake cream and fresh orange curd.' },
 
